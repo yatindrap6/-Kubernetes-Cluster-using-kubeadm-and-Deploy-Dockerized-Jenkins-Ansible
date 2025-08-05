@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ansible
+spec:
+  containers:
+  - name: ansible
+    image: williamyeh/ansible:alpine3
+    command: ["sleep", "infinity"]
+

@@ -1,0 +1,11 @@
+- hosts: localhost
+  tasks:
+    - name: Pull latest Docker image
+      shell: docker pull myrepo/myapp:latest
+
+    - name: Tag and push image to Kubernetes node (if needed)
+      shell: docker tag myrepo/myapp:latest mycluster-registry/myapp:latest
+
+    - name: Apply Kubernetes Deployment
+      shell: kubectl apply -f k8s-deployment.yaml
+
